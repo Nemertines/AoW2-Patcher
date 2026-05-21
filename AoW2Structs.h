@@ -327,7 +327,7 @@ struct TUnitResource_Struct
     uint8_t MovePoints;                         // +2d
     uint8_t Resistance;                         // +2e
     uint8_t Tier;                               // +2f cost = 3 + Tir * 3; exp = 10 + Tir * 10;
-    uint32_t Unknown12;                         // +30
+    uint32_t Unknown12;                         // +30 31 - male/female
     uint32_t Unknown13;                         // +34
     uint32_t Unknown14;                         // +38
     uint32_t Unknown15;                         // +3c
