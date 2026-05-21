@@ -22,7 +22,7 @@ __forceinline static bool IsNeedSetPenalty(TArmy_Struct* army)
 {
     if (army->MapLevel == 1)
         return false;
-    const uint32_t c = army->CountInList;
+    const uint32_t c = army->Count;
     for (uint32_t i = 0; i < c; i++)
     {
         if (HasNightVision(reinterpret_cast<TUnit_Struct*>(army->List[i])))

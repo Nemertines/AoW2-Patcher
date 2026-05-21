@@ -4,12 +4,16 @@
 
 #pragma pack(push, 1)
 
-#ifdef SM
-struct AoWResources
+struct TEObject
 {
-    uint32_t  VirtualTable;                         // +00
-    uint32_t  Flags;                                // +04
-    uint32_t  VirtualTable2;                        // +08
+    uint32_t VirtualTable;       // 00
+    uint32_t Flags;              // 04
+    uint32_t ObjectVirtualTable; // 08
+};
+
+#ifdef SM
+struct AoWResources : TEObject
+{
     uint32_t  Unknown3;                             // +0c
     uint32_t  Unknown4;                             // +10
     uint32_t  Unknown5;                             // +14
@@ -65,11 +69,8 @@ struct AoWResources
 };
 
 #else
-struct AoWResources
+struct AoWResources : TEObject
 {
-    uint32_t  VirtualTable;                         // +00
-    uint32_t  Flags;                                // +04
-    uint32_t  VirtualTable2;                        // +08
     uint32_t  Unknown3;                             // +0c
     uint32_t  Unknown4;                             // +10
     uint32_t  Unknown5;                             // +14
@@ -289,11 +290,8 @@ struct Template
     uint32_t Unknown159;    // +27c
 };
 
-struct Resource
+struct Resource : TEObject
 {
-    uint32_t VirtualTable;                      //0 520734
-    uint32_t Flags;                             //4 0e
-    uint32_t ObjectVirtualTable;                //8
     uint32_t Unknown1;                          //c
     uint32_t Unknown2;                          //10
     uint32_t Unknown3;                          //14 1e
@@ -307,11 +305,8 @@ struct Resource
     uint32_t unknown11;                         //34 ff
 };
 
-struct TUnitResource_Struct
+struct TUnitResource_Struct : TEObject
 {
-    uint32_t VirtualTable;                      // +00
-    uint32_t Flags;                             // +04
-    uint32_t ObjectVirtualTable;                // +08
     uint32_t  Unknown3;                         // +0c
     uint32_t  Unknown4;                         // +10
     uint32_t  Unknown5;                         // +14
@@ -354,17 +349,12 @@ struct TUnitResource_Struct
     uint32_t Unknown36;                         // +90
 };
 
-struct AoW2List //InherentUnitAbilities, TArmy
+struct AoW2List : TEObject //InherentUnitAbilities, TArmy
 {
-    uint32_t VirtualTable;                      //0
-    uint32_t Unknown1;                          //4
-    uint32_t Unknown2;                          //8
     uint32_t Unknown3;                          //c
     uint32_t* List;                             //10
-    uint32_t Unknown6;                          //14
+    uint32_t ReserveCount;                      //14
     uint32_t Count;                             //18
-    uint32_t Unknown7;                          //1c
-    uint32_t Unknown8;                          //20
 };
 
 enum class MapLevelEnumClass : uint32_t
@@ -397,11 +387,8 @@ struct MapPoint
     float floatCoord;
 };
 
-struct MapField
+struct MapField : TEObject
 {
-    uint32_t VirtualTable;       // 00 498ff0
-    uint32_t Flags;              // 04 1
-    uint32_t ObjectVirtualTable; // 08
     uint8_t UnknownByte1;        // 0c
     uint8_t UnknownByte2;        // 0d
     uint8_t MapLevel;            // 0e
@@ -438,24 +425,14 @@ struct MapField
     uint32_t Unknown43;          // B4 
 };
 
-
 struct BaseMapObject //TArmyHMO, TCityHMO, AncientRuins...Camp
 {
-    uint32_t VirtualTable;
-    uint32_t Flags;                             //4 0e
-    uint32_t ObjectVirtualTable;                //8
-    MapField* TAoWMapField;                     //c
+    TEObject BaseObject;         // +00
+    MapField* TAoWMapField;      // +0c
 };
 
-struct TArmy_Struct //like list
+struct TArmy_Struct : AoW2List //like list
 {
-    uint32_t  VT;               // +00
-    uint32_t  Flags;            // +04
-    uint32_t  VT2;              // +08
-    uint32_t  Unknown3;         // +0c null
-    uint32_t* List;             // +10
-    uint32_t  AllocInList;      // +14
-    uint32_t  CountInList;      // +18
     uint8_t   Owner;            // +1c 
     uint8_t   UnkByte1;         // 
     uint8_t   UnkByte2;         // 
@@ -477,7 +454,7 @@ struct TArmy_Struct //like list
     uint32_t Unknown22;         // +58
 };
 
-struct AoWMap
+struct AoWMap : TEObject
 {
     uint32_t GetTSelectorHMO()
     {
@@ -487,16 +464,13 @@ struct AoWMap
         return *(uint32_t*)(uint32_t(this) + 0x108);
 #endif
     }
-    uint32_t  Unknown0;                         // +00
-    uint32_t  Unknown1;                         // +04
-    uint32_t  Unknown2;                         // +08
-    uint32_t  Unknown3;                         // +0c
-    uint32_t  Unknown4;                         // +10
-    uint32_t  Unknown5;                         // +14
-    uint32_t  Unknown6;                         // +18
-    uint32_t  Unknown7;                         // +1c
-    uint32_t  THMInputDispatchControl1;         // +20
-    uint32_t  Unknown9;                         // +24
+    uint32_t Unknown3;                          // +0c
+    uint32_t Unknown4;                          // +10
+    uint32_t Unknown5;                          // +14
+    uint32_t Unknown6;                          // +18
+    uint32_t Unknown7;                          // +1c
+    uint32_t THMInputDispatchControl1;          // +20
+    uint32_t Unknown9;                          // +24
     uint32_t Unknown10;                         // +28
     uint32_t TETimer;                           // +2c
     uint32_t TAoWMapMouse;                      // +30
@@ -649,25 +623,19 @@ struct AoWMap
     uint32_t Unknown159;                        // +27c
 };
 
-struct TAbility
+struct TAbility : TEObject
 {
-    uint32_t vt;       // +00
-    uint32_t unknown1; // +04
-    uint32_t unknown2; // +08
-    uint32_t unknown3; // +0c
-    uint32_t unknown4; // +10
-    uint32_t unknown5; // +14
-    uint32_t unknown6; // +18
-    uint32_t unknown7; // +1c
-    uint32_t unknown8; // +20
+    uint32_t unknown3;      // +0c
+    uint32_t unknown4;      // +10
+    uint32_t unknown5;      // +14
+    uint32_t unknown6;      // +18
+    uint32_t unknown7;      // +1c
+    uint32_t unknown8;      // +20
     const char* name;
 };
 
-struct Ability
+struct Ability : TEObject
 {
-    uint32_t VirtualTable;                      //00
-    uint32_t Unknown1;                          //04
-    uint32_t Unknown2;                          //08
     uint32_t Level;                             //0c Vision III
     uint32_t NameIndex;                         //10
     AoW2List* TInherentUnitAbilities;           //14
@@ -676,11 +644,8 @@ struct Ability
     uint32_t Unknown8;                          //20
 };
 
-struct Item
+struct Item : TEObject
 {
-    uint32_t VirtualTable;                      //0
-    uint32_t Unknown1;                          //4
-    uint32_t Unknown2;                          //8
     uint32_t Unknown3;                          //c
     uint32_t Unknown4;                          //10
     uint32_t Unknown5;                          //14
@@ -692,22 +657,17 @@ struct Item
 
 struct CombatSpell
 {
-    uint32_t* main_vt;
-    uint32_t flags;
-    uint32_t* second_vt;
-    uint32_t resourceId; //0
+    TEObject BaseObject;  // +00
+    uint32_t resourceId;  // +0c
 };
 
-struct Spell
+struct Spell : TEObject
 {
-    uint32_t* main_vt;
-    uint32_t flags;
-    uint32_t* second_vt;
-    uint32_t unknown1; //0
-    uint32_t unknown2; //0
-    uint32_t unknown3; //0
-    uint32_t unknown4; //1
-    uint32_t resourceID; //d0
+    uint32_t unknown1;      //0
+    uint32_t unknown2;      //0
+    uint32_t unknown3;      //0
+    uint32_t unknown4;      //1
+    uint32_t resourceID;    //d0
     const char* name;
     uint32_t manacost;
     uint32_t unknown5; //32
@@ -715,47 +675,18 @@ struct Spell
     uint32_t unknown7; //0100a0 //attack damage school?
 };
 
-#ifdef SM
-struct TUnit_Struct
+struct TUnit_Struct : TEObject
 {
-    uint32_t* main_vt;  //0
-    uint32_t flags;     //4 3 selected?
-    uint32_t* object_vt; //8
-    uint32_t unknown1;  //c 1001
-    uint32_t unknown2; //10 0
-    uint32_t unknown3; //14 0
-    AoW2List* TAbilityOwnerList; //18
-    uint32_t unknown4; //1c c6
-    TArmy_Struct* TArmy; //20
-    AoW2List* TInherentUnitAbilities; //24
-    uint32_t unknown5; //28
-    uint32_t TGuard; //2c
-    uint32_t unknown7; //5a000300 30
-    uint32_t unknown8; //5d000000 34
-    uint32_t unknown9; //5d000000 38
-    uint32_t unknown10; //005d0000 3c
-    uint32_t unknown11; //256 40
-    uint32_t unknown12; //1028 44
-    uint32_t unknown13; //0 48
-    uint32_t unknown14; //0 4c
-    TUnitResource_Struct* TUnitResource; //50
-};
-#else
-struct TUnit_Struct
-{
-    uint32_t* main_vt;                      //00
-    uint32_t flags;                         //04 3 selected?
-    uint32_t* object_vt;                    //08
-    uint32_t unknown1;                      //0c 1001
-    uint32_t unknown2;                      //10 0
-    uint32_t unknown3;                      //14 0
+    uint32_t unknown1;                      //0c 1001 11
+    uint32_t unknown2;                      //10 00 10 00 00
+    uint32_t unknown3;                      //14 00 03 00 00 inTown?
     AoW2List* TAbilityOwnerList;            //18
-    uint32_t unknown4;                      //1c c6
+    uint32_t unknown4;                      //1c c6 or 94
     TArmy_Struct* TArmy;                    //20
     AoW2List* TInherentUnitAbilities;       //24
-    uint32_t unknown5;                      //28
+    uint32_t unknown5;                      //28 -1
     uint32_t TGuard;                        //2c
-    uint8_t value1;                         //30 5a000300 
+    uint8_t value1;                         //30 01 can crash if bad. can be selected?
     uint8_t value2;                         //31 5a000300 
     uint8_t value3;                         //32 5a000300 
     uint8_t Morale;                         //33 5a000300 4A2B04 = GetUnitMorale(unit) 4CED64 = GetMorale(0xa) defence -= [0064C900 + morale*1]
@@ -763,67 +694,84 @@ struct TUnit_Struct
     uint32_t unknown9;                      //38 5d000000 
     uint32_t unknown10;                     //3c 005d0000 
     uint32_t unknown11;                     //40 256 
-    uint32_t unknown12;                     //44 1028 44
-    uint32_t unknown13;                     //48 0 48
-    TUnitResource_Struct* TUnitResource;    //4c 0 4c
-    uint32_t unknown14;                     //50
+    uint8_t MovementPoints;                 //44
+    uint8_t HealPoints;                     //45 
+    uint8_t value7;                         //46 
+    uint8_t value8;                         //47 
+#ifdef SM
+    uint32_t unknown13;                     //48
+#endif
+    uint32_t Expirience;                    //48 4c
+    TUnitResource_Struct* TUnitResource;    //4c 50
+    uint32_t unknown14;                     //50 54
 };
 
 //005ED3E3 get defence
-static_assert(sizeof(TUnit_Struct) == 0x54, "TUnit_Struct incorrect structure");
-#endif
 
-struct Hero
+struct THero_Struct : TEObject
 {
-    uint32_t* main_vt; //0
-    uint32_t flags; //4
-    uint32_t* object_vt; //8
-    uint32_t unknown1; //4001 //c
-    uint32_t unknown2; //02000000 //10
-    uint32_t unknown3; //1 //14
-    AoW2List* TAbilityOwnerList; //18
-    uint32_t unknown4; //1a6 //1c
-    void* TArmy; //20
-    void* TInherentHeroAbilities; //24
-    uint32_t unknown5; //-1 28
-    uint32_t unknown55; //0 2c
-    uint32_t unknown6; //32001303 30
-    uint32_t unknown7; //a5000000 34
-    uint32_t unknown8; //a5a50000 38
-    uint32_t unknown9; //a50000 3c
-    uint32_t unknown10; //456 40
-    uint32_t unknown11; //141a 44
-    const char* name; //48
-    const char* className; //4c
-    uint32_t unknown14; //1 50
-    void* THeroResource; // 54
-    uint32_t unknown16;  //23 58
-    uint32_t unknown17;  //0 5c
-    uint32_t unknown18;  //010000 60
-    uint32_t unknown19;  //02000001 64
-    uint32_t unknown20;  //46 68
-    uint32_t unknown21;  //9 6c
-    const char* unknown22;  //System 70
-    void* THeroPowerSource;  // 74
-    uint32_t unknown24;  //0 78
-    uint32_t unknown25;  //-1 7c
-    uint32_t unknown26;  //0 80
-    uint32_t unknown27;  //0 84
-    AoW2List* TSpellOwner;  // 88
-    void* TAbstractHeroItems;  //
-    void* TAbstractHeroInventory;  //
-    void* TAbstractHeroMagicalDomainSource;  //
-    uint32_t unknown32;  //0
-    uint32_t experience;  //
-    uint32_t unknown34;  //0301
-    uint32_t unknown35;  //22
+    uint32_t unknown1;                          // +0c 4001 //c
+    uint32_t unknown2;                          // +10 02000000 //10
+    uint32_t unknown3;                          // +14 1 //14
+    AoW2List* TAbilityOwnerList;                // +18 18
+    uint32_t unknown4;                          // +1c 1a6 //1c
+    void* TArmy;                                // +20 20
+    void* TInherentHeroAbilities;               // +24 24
+    uint32_t unknown5;                          // +28 -1 28
+    uint32_t unknown55;                         // +2c 0 2c
+    uint32_t unknown6;                          // +30 32001303 30
+    uint32_t unknown7;                          // +34 a5000000 34
+    uint32_t unknown8;                          // +38 a5a50000 38
+    uint32_t unknown9;                          // +3c a50000 3c
+    uint32_t unknown10;                         // +40 456 40
+    uint32_t unknown11;                         // +44 141a 44
+#ifdef SM
+    uint32_t TAbstractUnitMagicalDomainSource;  // +48
+#endif
+    const char* name;                           // +48 4c
+    const char* className;                      // +4c 50
+    uint32_t unknown14;                         // +50 54
+    void* THeroResource;                        // +54 58
+    uint32_t unknown16;                         // +58 5c
+    uint32_t unknown17;                         // +5c 60
+    uint32_t unknown18;                         // +60 64 010000 60
+    uint32_t unknown19;                         // +64 68 02000001 64
+    uint32_t unknown20;                         // +68 6c 46 68
+    uint32_t unknown21;                         // +6c 70 9 6c
+#ifdef SM
+    uint32_t unknownInt1;                       // +74
+#endif
+    const char* unknown22;                      // +70 78 System 78
+    void* THeroPowerSource;                     // +74 7c  74
+    uint32_t unknown24;                         // +78 80 0 78
+    uint32_t unknown25;                         // +7c 84 -1 7c
+    uint32_t unknown26;                         // +80 88 0 80
+    uint32_t unknown27;                         // +84 8c 0 84
+    AoW2List* TSpellOwner;                      // +88 90 88
+    void* TAbstractHeroItems;                   // +8c 94
+    void* TAbstractHeroInventory;               // +90 98
+    void* TAbstractHeroMagicalDomainSource;     // +94 9c
+    uint32_t unknown32;                         // +98 a0 0
+    uint32_t experience;                        // +9c a4
+    uint32_t unknown34;                         // +a0 a8 0301
+    uint32_t unknown35;                         // +a4 ac 22   
+#ifdef SM
+    uint32_t unknownInt2;                       //48
+    uint32_t unknownInt3;                       //48
+    uint32_t unknownInt4;                       //48
+#endif
 };
 
-struct CityStructure
+#ifdef SM
+static_assert(sizeof(THero_Struct) == 0xBC, "incorrect size of struct");
+static_assert(sizeof(TUnit_Struct) == 0x58, "incorrect size of struct");
+#else
+static_assert(sizeof(THero_Struct) == 0xa8, "incorrect size of struct");
+static_assert(sizeof(TUnit_Struct) == 0x54, "incorrect size of struct");
+#endif
+
+struct CityStructure : TEObject
 {
-    uint32_t VirtualTable;                      //0 520734
-    uint32_t Flags;                             //4 0e
-    uint32_t ObjectVirtualTable;                //8
     uint32_t Unknown1;                          //c
     uint32_t Unknown2;                          //10
     uint32_t enabled;                           //14 1e
@@ -837,9 +785,8 @@ struct CityStructure
     uint32_t unknown11;                         //34 ff
 };
 
-struct City
+struct City : BaseMapObject
 {
-    BaseMapObject MapObject;                    //00
     uint32_t TCityResource;                     //10
     uint32_t Unknown3;                          //14 1e
     uint32_t Unknown4;                          //18 05
